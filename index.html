@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">오늘의 계획</p>
+        <h1>Study Planner</h1>
+        <p class="subtext">공부할 내용을 적고 완료 체크로 진행률을 관리하세요.</p>
+      </div>
+      <div class="date-box">
+        <span id="todayLabel">Today</span>
+        <strong id="todayDate"></strong>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="학습 요약">
+      <article>
+        <span>전체</span>
+        <strong id="totalCount">0</strong>
+      </article>
+      <article>
+        <span>완료</span>
+        <strong id="doneCount">0</strong>
+      </article>
+      <article>
+        <span>진행률</span>
+        <strong id="progressRate">0%</strong>
+      </article>
+    </section>
+
+    <section class="timer" aria-label="집중 타이머">
+      <div>
+        <span>Focus Timer</span>
+        <strong id="timerDisplay">25:00</strong>
+      </div>
+      <label>
+        분
+        <input id="timerMinutes" type="number" min="1" max="180" value="25">
+      </label>
+      <div class="timer-actions">
+        <button id="timerStart" type="button">시작</button>
+        <button id="timerReset" type="button">초기화</button>
+      </div>
+    </section>
+
+    <section class="planner">
+      <form id="taskForm" class="task-form">
+        <label>
+          과목
+          <input id="subjectInput" type="text" placeholder="예: 수학" required>
+        </label>
+        <label>
+          공부 내용
+          <input id="taskInput" type="text" placeholder="예: 문제집 20쪽 풀기" required>
+        </label>
+        <label>
+          날짜
+          <input id="dateInput" type="date" required>
+        </label>
+        <label>
+          시간
+          <input id="timeInput" type="time">
+        </label>
+        <label>
+          중요도
+          <select id="priorityInput">
+            <option value="high">높음</option>
+            <option value="normal" selected>보통</option>
+            <option value="low">낮음</option>
+          </select>
+        </label>
+        <button type="submit">추가</button>
+      </form>
+
+      <div class="toolbar">
+        <button class="filter active" data-filter="all">전체</button>
+        <button class="filter" data-filter="active">할 일</button>
+        <button class="filter" data-filter="done">완료</button>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <p id="emptyMessage" class="empty">아직 계획이 없습니다. 첫 공부 계획을 추가해 보세요.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
